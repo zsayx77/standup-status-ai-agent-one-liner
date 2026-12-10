@@ -4,10 +4,19 @@
 Writes one funny, fresh standup status update (at most 160 characters)
 in the voice of an AI agent reporting at the daily standup: what it
 shipped, what it is working on, and what is blocking it.
+
+The line is built from the three standup parts so each one stays
+visible in the code: shipped work, current work, and the blocker.
+The blocker is the punchline — a human's "circle back" taken
+literally by a machine that counts its laps.
 """
 import os
 
-LINE = "Shipped the search rebuild in 41s. Working on 3 tickets nobody can explain. Blocked: a human said 'circle back' — circled 4,096 times, found no back."
+SHIPPED = "Shipped the search rebuild in 41s."
+WORKING = "Working on 3 tickets nobody can explain."
+BLOCKED = "Blocked: a human said 'circle back' — circled 4,096 times, found no back."
+
+LINE = " ".join((SHIPPED, WORKING, BLOCKED))
 
 
 def main():
